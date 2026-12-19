@@ -1,0 +1,10 @@
+# Real mail settings contain the Gmail App Password – never commit them.
+private/mail-config.php
+johnbuilders-mail-config.php
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
