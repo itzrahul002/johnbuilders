@@ -368,7 +368,7 @@ form.addEventListener("submit", (e) => {
   }
 });
 
-/* Email: sent by the server (send-mail.php, Gmail SMTP). If the server is not set up
+/* Email: sent by the server (api/send-mail: Vercel function, or send-mail.php on Apache via .htaccess; Gmail SMTP). If the server is not set up
    or fails, fall back to opening the visitor's own email app (mailto:). */
 const okBox = document.getElementById("formOk");
 let sending = false;
@@ -384,7 +384,7 @@ async function sendMail({ name, phone, place, service, message, text }) {
   const body = new URLSearchParams({ name, phone, place, service, message, lang: document.documentElement.lang, website: form.elements.website.value });
   let result = "fail";
   try {
-    const res = await fetch("send-mail.php", { method: "POST", body, headers: { Accept: "application/json" } });
+    const res = await fetch("api/send-mail", { method: "POST", body, headers: { Accept: "application/json" } });
     const data = await res.json().catch(() => ({}));
     result = data.ok ? "ok" : data.error === "rate_limit" ? "rate" : "fail";
   } catch { result = "fail"; }

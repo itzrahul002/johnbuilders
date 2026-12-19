@@ -1,0 +1,12 @@
+{
+  "name": "john-builders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "John Builders website – static site with a Gmail contact-form function",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "nodemailer": "^7.0.13"
+  }
+}

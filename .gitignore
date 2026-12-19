@@ -8,3 +8,12 @@ Thumbs.db
 desktop.ini
 .vscode/
 *.log
+
+# Local environment files (real secrets) – only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Node / Vercel
+node_modules/
+.vercel/

@@ -63,6 +63,12 @@ ServerSignature Off
   # The mailer only runs from the site root – a send-mail.php copied into any sub-folder is refused.
   RewriteRule ^.+/send-mail\.php$ - [R=404,L]
 
+  # Same form URL as on Vercel: /api/send-mail -> send-mail.php (Apache/cPanel hosting).
+  RewriteRule ^api/send-mail$ send-mail.php [L]
+  # The Vercel function source (api/*.js) and Vercel/Node files are not served by Apache.
+  RewriteRule ^api/ - [R=404,L]
+  RewriteRule ^(vercel\.json|package(-lock)?\.json|node_modules)(/|$) - [R=404,L]
+
   # ---------- HTTPS + one canonical host (production only) ----------
   # http://johnbuilders.com, http://www... and https://www... -> https://johnbuilders.com
   RewriteCond %{HTTP_HOST} ^(www\.)?johnbuilders\.com$ [NC]
