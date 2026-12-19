@@ -1,6 +1,5 @@
 # Files for Apache/cPanel hosting only – Vercel cannot run PHP and would serve them as plain text.
 send-mail.php
-private/
 .htaccess
 
 # Never upload local secrets

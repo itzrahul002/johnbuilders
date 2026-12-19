@@ -1,6 +1,4 @@
-# Real mail settings contain the Gmail App Password – never commit them.
-private/mail-config.php
-johnbuilders-mail-config.php
+# Mail settings (incl. the Gmail App Password) live only in .env – see .env.example.
 
 # OS / editor files
 .DS_Store

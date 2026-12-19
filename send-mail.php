@@ -3,7 +3,11 @@
  * John Builders – contact form mailer
  * Receives the enquiry form (POST, from this site only) and sends it by Gmail SMTP
  * using a Gmail App Password. The password is NOT in this file: it is read from
- * mail-config.php, kept outside the website folder (recommended) or in private/.
+ * the same .env settings the Vercel function uses (SMTP_USER, SMTP_PASS, MAIL_TO …).
+ * Where .env is looked for, first match wins per setting:
+ *   1. real server environment variables (e.g. set in cPanel / Apache SetEnv)
+ *   2. ../.env  – one folder ABOVE the website folder (best on live hosting)
+ *   3. ./.env   – website folder (blocked from the web by .htaccess)
  * Returns JSON: {"ok":true} or {"ok":false,"error":"<code>"}.
  */
 declare(strict_types=1);
@@ -18,17 +22,50 @@ function reply(int $status, array $data): void {
     exit;
 }
 
-/* ---------- 1. Load configuration ---------- */
-$configFiles = [
-    dirname(__DIR__) . '/johnbuilders-mail-config.php',   // outside the web root (best)
-    __DIR__ . '/private/mail-config.php',                  // fallback: protected folder
-];
-$cfg = null;
-foreach ($configFiles as $file) {
-    if (is_file($file)) { $cfg = require $file; break; }
+/* ---------- 1. Load configuration from .env ---------- */
+/** Parses KEY=VALUE lines (# comments, optional quotes). Does not touch the process environment. */
+function read_env_file(string $file): array {
+    $vars = [];
+    if (!is_file($file) || !is_readable($file)) return $vars;
+    foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+        $line = trim($line);
+        if ($line === '' || $line[0] === '#') continue;
+        if (str_starts_with($line, 'export ')) $line = substr($line, 7);
+        $eq = strpos($line, '=');
+        if ($eq === false) continue;
+        $key = trim(substr($line, 0, $eq));
+        $val = trim(substr($line, $eq + 1));
+        if (strlen($val) >= 2 && ($val[0] === '"' || $val[0] === "'") && $val[-1] === $val[0]) {
+            $val = substr($val, 1, -1);
+        } else {
+            $val = trim(preg_replace('/\s+#.*$/', '', $val) ?? $val);   // strip inline comment
+        }
+        if (preg_match('/^[A-Z][A-Z0-9_]*$/', $key)) $vars[$key] = $val;
+    }
+    return $vars;
 }
-if (!is_array($cfg) || empty($cfg['smtp_user']) || empty($cfg['smtp_pass'])
-    || str_contains((string)$cfg['smtp_pass'], 'PUT-')) {
+$envFile = read_env_file(dirname(__DIR__) . '/.env') + read_env_file(__DIR__ . '/.env');
+$env = function (string $key, string $default = '') use ($envFile): string {
+    $v = getenv($key);
+    if ($v !== false && $v !== '') return (string)$v;
+    return isset($envFile[$key]) && $envFile[$key] !== '' ? $envFile[$key] : $default;
+};
+
+$cfg = [
+    'smtp_host'     => $env('SMTP_HOST', 'smtp.gmail.com'),
+    'smtp_port'     => (int)$env('SMTP_PORT', '587'),
+    'smtp_secure'   => $env('SMTP_SECURE', 'tls'),
+    'smtp_user'     => $env('SMTP_USER'),
+    'smtp_pass'     => $env('SMTP_PASS'),
+    'mail_to'       => $env('MAIL_TO'),
+    'max_per_hour'  => (int)$env('MAX_PER_HOUR', '5'),
+    'allowed_hosts' => array_values(array_filter(array_map(
+        fn($h) => strtolower(trim($h)),
+        explode(',', $env('ALLOWED_HOSTS', 'johnbuilders.com,www.johnbuilders.com,localhost,127.0.0.1'))
+    ))),
+];
+if ($cfg['mail_to'] === '') $cfg['mail_to'] = $cfg['smtp_user'];
+if ($cfg['smtp_user'] === '' || $cfg['smtp_pass'] === '' || str_starts_with($cfg['smtp_pass'], 'PUT-')) {
     reply(503, ['ok' => false, 'error' => 'not_configured']);
 }
 
