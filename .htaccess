@@ -22,7 +22,7 @@ ServerSignature Off
 
 # ---------- Custom 404 page ----------
 # Production (site at domain root). Locally (/john/) Apache's default page is used.
-<If "%{HTTP_HOST} =~ /(^|\.)johnbuilders\.com$/">
+<If "%{HTTP_HOST} =~ /(^|\.)johnbuilders\.in$/">
   ErrorDocument 404 /404.html
   ErrorDocument 403 /404.html
 </If>
@@ -70,25 +70,25 @@ ServerSignature Off
   RewriteRule ^(vercel\.json|package(-lock)?\.json|node_modules)(/|$) - [R=404,L]
 
   # ---------- HTTPS + one canonical host (production only) ----------
-  # http://johnbuilders.com, http://www... and https://www... -> https://johnbuilders.com
-  RewriteCond %{HTTP_HOST} ^(www\.)?johnbuilders\.com$ [NC]
+  # http://johnbuilders.in, http://www... and https://www... -> https://johnbuilders.in
+  RewriteCond %{HTTP_HOST} ^(www\.)?johnbuilders\.in$ [NC]
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-  RewriteRule ^ https://johnbuilders.com%{REQUEST_URI} [R=301,L,NE]
+  RewriteRule ^ https://johnbuilders.in%{REQUEST_URI} [R=301,L,NE]
 
-  RewriteCond %{HTTP_HOST} ^www\.johnbuilders\.com$ [NC]
-  RewriteRule ^ https://johnbuilders.com%{REQUEST_URI} [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} ^www\.johnbuilders\.in$ [NC]
+  RewriteRule ^ https://johnbuilders.in%{REQUEST_URI} [R=301,L,NE]
 
   # /index.html -> / (avoids two URLs for the same page; production only)
-  RewriteCond %{HTTP_HOST} ^johnbuilders\.com$ [NC]
+  RewriteCond %{HTTP_HOST} ^johnbuilders\.in$ [NC]
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
-  RewriteRule ^index\.html$ https://johnbuilders.com/ [R=301,L]
+  RewriteRule ^index\.html$ https://johnbuilders.in/ [R=301,L]
 
   # ---------- Image hotlink protection ----------
   # Blocks other websites from embedding our images. Empty referrers (direct visits,
   # many apps) and search engines / social apps are allowed so previews keep working.
   RewriteCond %{HTTP_REFERER} !^$
-  RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)?johnbuilders\.com(/|$) [NC]
+  RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)?johnbuilders\.in(/|$) [NC]
   RewriteCond %{HTTP_REFERER} !^https?://(localhost|127\.0\.0\.1)(:\d+)?(/|$) [NC]
   RewriteCond %{HTTP_REFERER} !(google|bing|yahoo|duckduckgo|facebook|whatsapp|instagram|linkedin|twitter|x)\.[a-z.]+(/|$) [NC]
   RewriteCond %{REQUEST_URI} !/images/(og|icons)/ [NC]
@@ -109,7 +109,7 @@ ServerSignature Off
   # If you add a new external service (analytics, chat widget ...), add its domain here.
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'"
 
-  # Strict-Transport-Security (HSTS) – enable ONLY after https://johnbuilders.com
+  # Strict-Transport-Security (HSTS) – enable ONLY after https://johnbuilders.in
   # works with a valid certificate. Start small, then raise to 31536000 after a week.
   # Do not add includeSubDomains/preload unless every subdomain has HTTPS.
   # <If "%{HTTPS} == 'on'">

@@ -3,6 +3,7 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "www.johnbuilders.in" }], "destination": "https://johnbuilders.in/$1", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true }
   ],
   "headers": [

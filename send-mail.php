@@ -61,7 +61,7 @@ $cfg = [
     'max_per_hour'  => (int)$env('MAX_PER_HOUR', '5'),
     'allowed_hosts' => array_values(array_filter(array_map(
         fn($h) => strtolower(trim($h)),
-        explode(',', $env('ALLOWED_HOSTS', 'johnbuilders.com,www.johnbuilders.com,localhost,127.0.0.1'))
+        explode(',', $env('ALLOWED_HOSTS', 'johnbuilders.in,www.johnbuilders.in,localhost,127.0.0.1'))
     ))),
 ];
 if ($cfg['mail_to'] === '') $cfg['mail_to'] = $cfg['smtp_user'];
@@ -74,7 +74,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     reply(405, ['ok' => false, 'error' => 'method']);
 }
-$allowedHosts = $cfg['allowed_hosts'] ?? ['johnbuilders.com', 'www.johnbuilders.com', 'localhost', '127.0.0.1'];
+$allowedHosts = $cfg['allowed_hosts'] ?? ['johnbuilders.in', 'www.johnbuilders.in', 'localhost', '127.0.0.1'];
 $origin = $_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? '');
 $originHost = strtolower((string)parse_url($origin, PHP_URL_HOST));
 if ($originHost === '' || !in_array($originHost, $allowedHosts, true)) {

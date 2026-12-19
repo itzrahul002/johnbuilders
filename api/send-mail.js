@@ -49,7 +49,7 @@ module.exports = async function handler(req, res) {
   let originHost = "";
   try { originHost = new URL(origin).hostname.toLowerCase(); } catch { /* empty */ }
   const selfHost = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(":")[0].toLowerCase();
-  const allowed = env("ALLOWED_HOSTS", "johnbuilders.com,www.johnbuilders.com,localhost,127.0.0.1")
+  const allowed = env("ALLOWED_HOSTS", "johnbuilders.in,www.johnbuilders.in,localhost,127.0.0.1")
     .split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
   if (!originHost || (originHost !== selfHost && !allowed.includes(originHost))) {
     return send(res, 403, { ok: false, error: "origin" });

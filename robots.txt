@@ -1,5 +1,5 @@
-# John Builders – https://johnbuilders.com
+# John Builders – https://johnbuilders.in
 User-agent: *
 Allow: /
 
-Sitemap: https://johnbuilders.com/sitemap.xml
+Sitemap: https://johnbuilders.in/sitemap.xml
