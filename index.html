@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261211">
+  <link rel="stylesheet" href="css/style.css?v=20261224">
 
   <!-- Structured data: only facts confirmed by the business (old website vkno.in/johnbuilders). See docs/ for open questions. -->
   <script type="application/ld+json">
@@ -54,7 +54,12 @@
         "description": "Builders based in Sathankulam, constructing houses, offices and commercial shops across Tamil Nadu on labour contract or full turnkey contract.",
         "url": "https://johnbuilders.in/",
         "logo": "https://johnbuilders.in/images/icons/icon-192.png",
-        "image": "https://johnbuilders.in/images/og/john-builders-og.jpg",
+        "image": [
+          "https://johnbuilders.in/images/og/john-builders-og.jpg",
+          "https://johnbuilders.in/images/ourwork/new-house-handover.webp",
+          "https://johnbuilders.in/images/ourwork/house-plastering-completed.webp",
+          "https://johnbuilders.in/images/ourwork/interior-tiles-and-granite-finishing.webp"
+        ],
         "telephone": "+91-73588-37205",
         "contactPoint": [
           { "@type": "ContactPoint", "telephone": "+91-73588-37205", "contactType": "customer service", "availableLanguage": ["Tamil", "English"] },
@@ -69,6 +74,9 @@
           "postalCode": "628704",
           "addressCountry": "IN"
         },
+        "geo": { "@type": "GeoCoordinates", "latitude": 8.4390422, "longitude": 77.9000977 },
+        "hasMap": "https://maps.google.com/?cid=17071731118914596851",
+        "sameAs": [ "https://maps.google.com/?cid=17071731118914596851" ],
         "areaServed": [ { "@type": "City", "name": "Sathankulam" }, { "@type": "State", "name": "Tamil Nadu" } ],
         "openingHoursSpecification": [
           { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "13:00" },
@@ -414,6 +422,66 @@
   </div>
 </section>
 
+<!-- ===== Our Recent Works (real John Builders site photos, auto-sliding) ===== -->
+<section class="section" id="recent-works" aria-labelledby="rw-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="rw_eyebrow">Our Recent Works</span>
+      <h2 id="rw-title" data-i18n="rw_title">Real projects built by John Builders</h2>
+      <p data-i18n="rw_sub">Photos from our own construction sites – from foundation to handover.</p>
+    </div>
+    <div class="rw" aria-roledescription="carousel" aria-label="Our recent works">
+      <button type="button" class="rw-arrow prev" aria-label="Previous photo">&#8249;</button>
+      <ul class="rw-track" tabindex="0">
+        <li class="rw-item">
+          <button type="button" class="rw-img g-item" data-full="images/ourwork/stone-foundation-basement-work.webp">
+            <img src="images/ourwork/stone-foundation-basement-work.webp" srcset="images/ourwork/stone-foundation-basement-work-480.webp 480w, images/ourwork/stone-foundation-basement-work.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 1024px) 32vw, 230px" alt="Stone foundation and basement work by John Builders" loading="lazy" decoding="async" width="800" height="600">
+          </button>
+          <h3 data-i18n="rw1">Stone foundation &amp; basement</h3>
+        </li>
+        <li class="rw-item">
+          <button type="button" class="rw-img g-item" data-full="images/ourwork/brickwork-and-staircase-construction.webp">
+            <img src="images/ourwork/brickwork-and-staircase-construction.webp" srcset="images/ourwork/brickwork-and-staircase-construction-480.webp 480w, images/ourwork/brickwork-and-staircase-construction.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 1024px) 32vw, 230px" alt="House brickwork and outside staircase under construction" loading="lazy" decoding="async" width="800" height="600">
+          </button>
+          <h3 data-i18n="rw2">Brickwork &amp; staircase</h3>
+        </li>
+        <li class="rw-item">
+          <button type="button" class="rw-img g-item" data-full="images/ourwork/roof-concrete-work.webp">
+            <img src="images/ourwork/roof-concrete-work.webp" srcset="images/ourwork/roof-concrete-work-480.webp 480w, images/ourwork/roof-concrete-work.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 1024px) 32vw, 230px" alt="Roof concrete work with mixer and site team" loading="lazy" decoding="async" width="800" height="600">
+          </button>
+          <h3 data-i18n="rw3">Roof concrete work</h3>
+        </li>
+        <li class="rw-item">
+          <button type="button" class="rw-img g-item" data-full="images/ourwork/house-front-plastering.webp">
+            <img src="images/ourwork/house-front-plastering.webp" srcset="images/ourwork/house-front-plastering-480.webp 480w, images/ourwork/house-front-plastering.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 1024px) 32vw, 230px" alt="Plastered front wall of a new house" loading="lazy" decoding="async" width="800" height="600">
+          </button>
+          <h3 data-i18n="rw4">Front wall plastering</h3>
+        </li>
+        <li class="rw-item">
+          <button type="button" class="rw-img g-item" data-full="images/ourwork/house-plastering-completed.webp">
+            <img src="images/ourwork/house-plastering-completed.webp" srcset="images/ourwork/house-plastering-completed-480.webp 480w, images/ourwork/house-plastering-completed.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 1024px) 32vw, 230px" alt="House with plastering completed" loading="lazy" decoding="async" width="800" height="600">
+          </button>
+          <h3 data-i18n="rw5">Plastering completed</h3>
+        </li>
+        <li class="rw-item">
+          <button type="button" class="rw-img g-item" data-full="images/ourwork/new-house-handover.webp">
+            <img src="images/ourwork/new-house-handover.webp" srcset="images/ourwork/new-house-handover-480.webp 480w, images/ourwork/new-house-handover.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 1024px) 32vw, 230px" alt="Newly painted house ready for handover" loading="lazy" decoding="async" width="800" height="600">
+          </button>
+          <h3 data-i18n="rw6">New house handed over</h3>
+        </li>
+        <li class="rw-item">
+          <button type="button" class="rw-img g-item" data-full="images/ourwork/interior-tiles-and-granite-finishing.webp">
+            <img src="images/ourwork/interior-tiles-and-granite-finishing.webp" srcset="images/ourwork/interior-tiles-and-granite-finishing-480.webp 480w, images/ourwork/interior-tiles-and-granite-finishing.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 1024px) 32vw, 230px" alt="Interior wall tiles and granite staircase finishing" loading="lazy" decoding="async" width="800" height="600">
+          </button>
+          <h3 data-i18n="rw7">Interior tiles &amp; granite</h3>
+        </li>
+      </ul>
+      <button type="button" class="rw-arrow next" aria-label="Next photo">&#8250;</button>
+    </div>
+    <div class="rw-dots" aria-hidden="true"></div>
+  </div>
+</section>
+
 <!-- ===== Hours ===== -->
 <section class="section" id="hours">
   <div class="container hours-wrap reveal">
@@ -460,13 +528,13 @@
           <span class="ci-ic"><svg viewBox="0 0 24 24"><use href="#ic-mail"/></svg></span>
           <span><small data-i18n="ci_email">Email</small><strong id="emailText"></strong></span>
         </a>
-        <a class="ci" href="https://www.google.com/maps/search/?api=1&query=2%2F230+Opposite+Court+Thavasiyapuram+Sathankulam+Tamil+Nadu" target="_blank" rel="noopener">
+        <a class="ci" href="https://maps.google.com/?cid=17071731118914596851" target="_blank" rel="noopener">
           <span class="ci-ic"><svg viewBox="0 0 24 24"><use href="#ic-pin"/></svg></span>
           <span><small data-i18n="ci_addr">Address</small><strong data-i18n="address">2/230, Opposite Court, Thavasiyapuram, Sathankulam</strong></span>
         </a>
         <div class="map">
           <iframe title="John Builders location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Thavasiyapuram,+Sathankulam,+Tamil+Nadu&output=embed"></iframe>
+            src="https://www.google.com/maps?q=John+Builders,+2%2F230+Opposite+Court,+Thavasiyapuram,+Sathankulam&ll=8.4390422,77.9000977&z=16&output=embed"></iframe>
         </div>
       </div>
 
@@ -563,6 +631,6 @@
   <symbol id="ic-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
 </svg>
 
-<script src="js/main.js?v=20261219c" defer></script>
+<script src="js/main.js?v=20261224" defer></script>
 </body>
 </html>

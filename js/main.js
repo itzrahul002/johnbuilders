@@ -32,6 +32,10 @@ const I18N = {
     svc_sub: "From new house construction to shops, offices and renovations – choose a labour contract or a full turnkey contract.",
     gal_sub: "Houses, villas, structural work, site supervision and finishing – handled by one team.",
     gal_note: "Photos shown are representative examples of each type of work.",
+    rw_eyebrow: "Our Recent Works", rw_title: "Real projects built by John Builders",
+    rw_sub: "Photos from our own construction sites – from foundation to handover.",
+    rw1: "Stone foundation & basement", rw2: "Brickwork & staircase", rw3: "Roof concrete work",
+    rw4: "Front wall plastering", rw5: "Plastering completed", rw6: "New house handed over", rw7: "Interior tiles & granite",
     w6_t: "Interior Finishing", w6_d: "Neat plastering, flooring and painting, ready to move in.",
     hl1_t: "Houses", hl1_d: "Custom homes built to last",
     hl2_t: "Offices", hl2_d: "Modern, practical workspaces",
@@ -100,6 +104,10 @@ const I18N = {
     svc_sub: "புதிய வீடு முதல் கடைகள், அலுவலகங்கள் மற்றும் புதுப்பித்தல் வரை – லேபர் கான்ட்ராக்ட் அல்லது மொத்த கான்ட்ராக்டை தேர்ந்தெடுங்கள்.",
     gal_sub: "வீடுகள், வில்லாக்கள், கட்டமைப்பு வேலை, மேற்பார்வை மற்றும் இறுதி வேலை – ஒரே குழுவால்.",
     gal_note: "காட்டப்பட்டுள்ள படங்கள் ஒவ்வொரு வேலை வகைக்கான மாதிரிகள் மட்டுமே.",
+    rw_eyebrow: "எங்கள் சமீபத்திய பணிகள்", rw_title: "ஜான் பில்டர்ஸ் கட்டிய உண்மையான திட்டங்கள்",
+    rw_sub: "எங்கள் சொந்த கட்டுமான தளங்களின் படங்கள் – அஸ்திவாரம் முதல் ஒப்படைப்பு வரை.",
+    rw1: "கல் அஸ்திவாரம் & பேஸ்மென்ட்", rw2: "செங்கல் சுவர் & படிக்கட்டு", rw3: "மேல்தள கான்கிரீட் வேலை",
+    rw4: "முன்பக்க சுவர் பூச்சு", rw5: "பூச்சு வேலை நிறைவு", rw6: "புதிய வீடு ஒப்படைப்பு", rw7: "உள் டைல்ஸ் & கிரானைட்",
     w6_t: "உள் அலங்கார வேலை", w6_d: "நேர்த்தியான பூச்சு, தரை மற்றும் பெயிண்டிங் – உடனே குடியேறலாம்.",
     hl1_t: "வீடுகள்", hl1_d: "நீடித்து நிற்கும் வீடுகள்",
     hl2_t: "அலுவலகங்கள்", hl2_d: "நவீன அலுவலக கட்டிடங்கள்",
@@ -215,13 +223,67 @@ const lbImg = lb.querySelector("img");
 const lbCap = lb.querySelector(".lb-cap");
 document.querySelectorAll(".g-item").forEach((g) =>
   g.addEventListener("click", () => {
-    const title = g.closest(".work-card")?.querySelector("h3");
+    const title = g.closest(".work-card, .rw-item")?.querySelector("h3");
     lbImg.src = g.dataset.full;
     lbImg.alt = g.querySelector("img").alt;
     lbCap.textContent = title ? title.textContent : "";
     lb.hidden = false;
   })
 );
+
+/* ---------- Our Recent Works: auto-sliding carousel ---------- */
+(function initRecentWorks() {
+  const track = document.querySelector(".rw-track");
+  if (!track) return;
+  const items = [...track.children];
+  const dotsBox = document.querySelector(".rw-dots");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const step = () => items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || "0");
+  const perView = () => Math.max(1, Math.round(track.clientWidth / step()));
+  const pages = () => Math.max(1, items.length - perView() + 1);
+  const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  const current = () => Math.min(pages() - 1, Math.round(track.scrollLeft / step()));
+
+  function drawDots() {
+    dotsBox.innerHTML = "";
+    for (let i = 0; i < pages(); i++) dotsBox.appendChild(document.createElement("span"));
+    markDot();
+  }
+  function markDot() {
+    const c = current();
+    [...dotsBox.children].forEach((d, i) => d.classList.toggle("active", i === c));
+  }
+  function go(dir) {
+    if (dir > 0 && atEnd()) track.scrollTo({ left: 0 });
+    else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: track.scrollWidth });
+    else track.scrollBy({ left: dir * step() });
+  }
+  document.querySelector(".rw-arrow.next").addEventListener("click", () => { go(1); restart(); });
+  document.querySelector(".rw-arrow.prev").addEventListener("click", () => { go(-1); restart(); });
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); restart(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); restart(); }
+  });
+  let raf;
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(markDot); }, { passive: true });
+  window.addEventListener("resize", drawDots);
+
+  // Autoplay: every 3 s; pauses on hover, focus, touch and when off-screen.
+  let timer = null, paused = false, visible = false;
+  const start = () => { if (!reduce && !timer && !paused && visible) timer = setInterval(() => go(1), 3000); };
+  const stop = () => { clearInterval(timer); timer = null; };
+  function restart() { stop(); start(); }
+  const rw = document.querySelector(".rw");
+  rw.addEventListener("mouseenter", () => { paused = true; stop(); });
+  rw.addEventListener("mouseleave", () => { paused = false; start(); });
+  rw.addEventListener("focusin", () => { paused = true; stop(); });
+  rw.addEventListener("focusout", () => { paused = false; start(); });
+  track.addEventListener("touchstart", () => { stop(); }, { passive: true });
+  track.addEventListener("touchend", () => { setTimeout(start, 4000); }, { passive: true });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }, { threshold: 0.3 }).observe(rw);
+  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  drawDots();
+})();
 
 /* ---------- Image protection ----------
    Discourages casual saving of photos (right-click "Save image", drag-to-desktop).

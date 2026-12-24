@@ -3,9 +3,30 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://johnbuilders.in/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image>
       <image:loc>https://johnbuilders.in/images/john-builders-profile.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://johnbuilders.in/images/ourwork/stone-foundation-basement-work.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://johnbuilders.in/images/ourwork/brickwork-and-staircase-construction.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://johnbuilders.in/images/ourwork/roof-concrete-work.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://johnbuilders.in/images/ourwork/house-front-plastering.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://johnbuilders.in/images/ourwork/house-plastering-completed.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://johnbuilders.in/images/ourwork/new-house-handover.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://johnbuilders.in/images/ourwork/interior-tiles-and-granite-finishing.webp</image:loc>
     </image:image>
   </url>
 </urlset>
